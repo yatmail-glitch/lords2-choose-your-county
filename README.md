@@ -10,7 +10,7 @@ Every county is in the draw. Each computer opponent gets a different county from
 
 ## Check compatibility before installing
 
-Version 1.0 supports one specific Windows executable tested with the English Steam game **after a community Russian translation was installed**. The clean English Steam executable differs and is currently unsupported. Compatibility with HD, GOG and other patches is unverified. No game files are included.
+Version 1.0 checks the exact Windows **Lords2.exe** file. Game language and audio files are irrelevant. For a new installation the supported SHA-256 is `b077d0fb97b34590e031880b311269ed21645c9c479d67caa85d54eceb73ca37`. The Steam depot manifest we checked (397351, manifest 3968464995403544017) lists a different executable. Unsupported files are left untouched. No game files are included.
 
 1. Close the game. Download **Choose-Your-County-1.0.zip** from Releases and extract it to a separate folder.
 2. Run **County.exe**. This unsigned installer uses English or Russian based on Windows language. Check the game path before confirming. If prompted, select Lords2.exe in the game folder.
@@ -27,7 +27,7 @@ If the installer declines your build, please post its SHA-256, game language, ot
 
 В одиночной игре **Custom Game** нажмите на графство на мини-карте справа вверху. Повторный клик или смена карты снимет выбор. Без клика старт случайный у всех. Компьютерные соперники получают разные графства из числа оставшихся. Соседи могут оказаться совсем рядом. Для кампании и сетевой игры предусмотрена штатная расстановка.
 
-**Совместимость.** Поддерживается конкретная сборка английской Steam-версии для Windows после установки русификатора сообщества. Чистая английская версия пока не поддерживается. Совместимость с HD, GOG и другими патчами не проверена.
+**Совместимость.** Версия 1.0 проверяет файл **Lords2.exe** для Windows. Язык игры и озвучка значения не имеют. Для первой установки подходит файл с SHA-256 `b077d0fb97b34590e031880b311269ed21645c9c479d67caa85d54eceb73ca37`. В проверенном манифесте Steam (397351, версия 3968464995403544017) указан другой файл. Если версия не подходит, установщик ничего не изменит.
 
 1. Закройте игру. Скачайте **Choose-Your-County-1.0.zip** в разделе Releases. Распакуйте в отдельную папку.
 2. Запустите **County.exe** и проверьте путь к игре. Если автоматический поиск не сработал, укажите Lords2.exe вручную. Установщик без цифровой подписи.
