@@ -3,7 +3,8 @@ import struct,sys,hashlib
 game=Path(sys.argv[1])
 orig=game.read_bytes()
 sha=lambda x:hashlib.sha256(x).hexdigest()
-if sha(orig)!='b077d0fb97b34590e031880b311269ed21645c9c479d67caa85d54eceb73ca37':raise SystemExit('Unsupported input')
+steam_build=sha(orig)=='6fec043e59ed3d7ad5de5b313093b8e2ee2d7832ccc224705e010bfe164d004a'
+if not steam_build and sha(orig)!='b077d0fb97b34590e031880b311269ed21645c9c479d67caa85d54eceb73ca37':raise SystemExit('Unsupported input')
 B=0x5e9000
 code=bytearray()
 labels={};fix=[]
@@ -108,6 +109,6 @@ put(0x86,b'\x07\0');put(0x9c,w(0xcec00+size));put(0xd0,w(0x1ea000))
 put(0x178+80+8,w(1035872+8))
 put(0x268,struct.pack('<8s8I',b'.county',len(code),B-0x400000,size,len(orig),0,0,0,0x60000020))
 out.extend(code.ljust(size,b'\0'))
-if sha(out)!='f708dfb62a612cd766b6c97183ca92e04a83fc5cd2e6ab0ff239cf0652e5ec4a':raise SystemExit('Build mismatch')
+if sha(out)!=('88641edfee2ff369080fff05f08df4c1d4e2eb068546129e964dd2169d61e229' if steam_build else 'f708dfb62a612cd766b6c97183ca92e04a83fc5cd2e6ab0ff239cf0652e5ec4a'):raise SystemExit('Build mismatch')
 with Path('County-test.exe').open('xb') as f:f.write(out)
 print(sha(out))
